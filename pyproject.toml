@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devs-you-mcp"
+version = "0.1.0"
+description = "Official Model Context Protocol (MCP) server for devs.you — query real-world AI coding benchmarks, developer tool reviews, cloud pricing pitfalls, and curated collections in Claude Code, Cursor, and AI agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "devs.you Community", email = "hello@devs.you" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "mcp-server",
+  "claude-code",
+  "cursor",
+  "ai-tools",
+  "developer-community",
+  "devs-you",
+  "llms-txt"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Application Frameworks",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search"
+]
+
+[project.urls]
+Homepage = "https://devs.you"
+"Developer Community" = "https://devs.you/home"
+"AI Tools & Product Reviews" = "https://devs.you/products"
+"Curated Collections" = "https://devs.you/collections/public"
+"Developer Deals" = "https://devs.you/deals"
+"LLMs Index" = "https://devs.you/llms.txt"
+Repository = "https://github.com/DDG0808/devs-you-mcp"
+Issues = "https://github.com/DDG0808/devs-you-mcp/issues"
+
+[project.scripts]
+devs-you-mcp = "devs_you_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
