@@ -2,8 +2,8 @@
 
 <!-- mcp-name: you.devs/devs-you-mcp -->
 
-<a href="https://glama.ai/mcp/servers/@DDG0808/devs-you-mcp">
-  <img width="380" height="200" src="https://glama.ai/mcp/servers/@DDG0808/devs-you-mcp/badge" alt="devs-you-mcp MCP server" />
+<a href="https://glama.ai/mcp/servers/DDG0808/devs-you-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/DDG0808/devs-you-mcp/badge" alt="devs-you-mcp MCP server" />
 </a>
 
 **Official Model Context Protocol (MCP) Server for [devs.you](https://devs.you)** — bring real-world AI coding benchmarks, developer tool evaluations, cloud billing postmortems, and curated tech collections directly into **Claude Code**, **Cursor**, **Windsurf**, and any MCP-compatible AI agent.
@@ -89,7 +89,7 @@ devs-you-mcp --version
 
 ## Try Online via Glama MCP Directory
 
-You can inspect and test `devs-you-mcp` online before installing via its [Glama MCP Server listing](https://glama.ai/mcp/servers/@DDG0808/devs-you-mcp):
+You can inspect and test `devs-you-mcp` online before installing via its [Glama MCP Server listing](https://glama.ai/mcp/servers/DDG0808/devs-you-mcp):
 - Browse the server's tools, schema, and quality score
 - Test the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
