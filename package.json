@@ -1,6 +1,7 @@
 {
   "name": "devs-you-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "you.devs/devs-you-mcp",
   "description": "Official Model Context Protocol (MCP) server for devs.you — search real-world AI coding benchmarks, developer tool reviews, cloud pricing pitfalls, and curated collections directly in Claude Code, Cursor, and Windsurf.",
   "type": "module",
   "license": "MIT",

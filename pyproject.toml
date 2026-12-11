@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devs-you-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Model Context Protocol (MCP) server for devs.you — query real-world AI coding benchmarks, developer tool reviews, cloud pricing pitfalls, and curated collections in Claude Code, Cursor, and AI agents."
 readme = "README.md"
 license = { text = "MIT" }

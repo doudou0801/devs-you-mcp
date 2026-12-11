@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "you.devs/devs-you-mcp",
+  "title": "devs.you Developer Community & AI Tool Benchmarks",
+  "description": "Search AI coding benchmarks, tool reviews, cloud billing tips, and collections on devs.you.",
+  "version": "0.1.1",
+  "websiteUrl": "https://devs.you",
+  "repository": {
+    "url": "https://github.com/DDG0808/devs-you-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "devs-you-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

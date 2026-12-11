@@ -1,5 +1,11 @@
 # devs-you-mcp
 
+<!-- mcp-name: you.devs/devs-you-mcp -->
+
+<a href="https://glama.ai/mcp/servers/@DDG0808/devs-you-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@DDG0808/devs-you-mcp/badge" alt="devs-you-mcp MCP server" />
+</a>
+
 **Official Model Context Protocol (MCP) Server for [devs.you](https://devs.you)** — bring real-world AI coding benchmarks, developer tool evaluations, cloud billing postmortems, and curated tech collections directly into **Claude Code**, **Cursor**, **Windsurf**, and any MCP-compatible AI agent.
 
 - **Community Home**: [https://devs.you/home](https://devs.you/home)
@@ -78,6 +84,14 @@ devs-you-mcp --version
 - [AI 编程与大模型产品实测库](https://devs.you/products)（含 [Claude Code](https://devs.you/products/claude-code)、[Cursor](https://devs.you/products/cursor)、[DeepSeek](https://devs.you/products/deepseek)、[Qwen](https://devs.you/products/qwen)、[Gemini](https://devs.you/products/gemini) 等真实踩坑与选型对比）
 - [精选公开开发者收藏夹](https://devs.you/collections/public) 与 [算力及订阅福利线报](https://devs.you/deals)
 - 搭配兄弟站 [APIS 大模型 API 价格与实时行情中心](https://apis.you) 一起使用，一站式完成模型比价与实战口碑核验。
+
+---
+
+## Try Online via Glama MCP Directory
+
+You can inspect and test `devs-you-mcp` online before installing via its [Glama MCP Server listing](https://glama.ai/mcp/servers/@DDG0808/devs-you-mcp):
+- Browse the server's tools, schema, and quality score
+- Test the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 

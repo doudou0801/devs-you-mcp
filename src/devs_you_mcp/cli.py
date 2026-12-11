@@ -12,7 +12,7 @@ import urllib.request
 from typing import Any
 
 SERVER_NAME = "devs-you-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.1.1"
 BASE_URL = os.environ.get("DEVS_YOU_BASE_URL", "https://devs.you").rstrip("/")
 USER_AGENT = f"Mozilla/5.0 (compatible; devs-you-mcp/{SERVER_VERSION}; +https://devs.you)"
 
