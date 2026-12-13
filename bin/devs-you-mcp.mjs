@@ -7,7 +7,7 @@
  */
 
 const SERVER_NAME = 'devs-you-mcp';
-const SERVER_VERSION = '0.1.1';
+const SERVER_VERSION = '0.1.2';
 const BASE_URL = (process.env.DEVS_YOU_BASE_URL || 'https://devs.you').replace(/\/+$/, '');
 const USER_AGENT = `Mozilla/5.0 (compatible; devs-you-mcp/${SERVER_VERSION}; +https://devs.you)`;
 

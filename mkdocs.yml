@@ -1,0 +1,6 @@
+site_name: devs-you-mcp — Official MCP & AI Benchmarks for devs.you
+site_url: https://devs.you
+repo_url: https://github.com/doudou0801/devs-you-mcp
+docs_dir: rtd_docs
+nav:
+  - Home: index.md

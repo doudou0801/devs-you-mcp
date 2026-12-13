@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devs-you-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Official Model Context Protocol (MCP) server for devs.you — query real-world AI coding benchmarks, developer tool reviews, cloud pricing pitfalls, and curated collections in Claude Code, Cursor, and AI agents."
 readme = "README.md"
 license = { text = "MIT" }
@@ -40,13 +40,15 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://devs.you"
+Documentation = "https://doudou0801.github.io/devs-you-mcp/"
 "Developer Community" = "https://devs.you/home"
 "AI Tools & Product Reviews" = "https://devs.you/products"
 "Curated Collections" = "https://devs.you/collections/public"
 "Developer Deals" = "https://devs.you/deals"
+"Remote MCP Endpoint" = "https://devs.you/mcp"
 "LLMs Index" = "https://devs.you/llms.txt"
-Repository = "https://github.com/DDG0808/devs-you-mcp"
-Issues = "https://github.com/DDG0808/devs-you-mcp/issues"
+Repository = "https://github.com/doudou0801/devs-you-mcp"
+Issues = "https://github.com/doudou0801/devs-you-mcp/issues"
 
 [project.scripts]
 devs-you-mcp = "devs_you_mcp.cli:main"

@@ -1,6 +1,6 @@
 {
   "name": "devs-you-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "you.devs/devs-you-mcp",
   "description": "Official Model Context Protocol (MCP) server for devs.you — search real-world AI coding benchmarks, developer tool reviews, cloud pricing pitfalls, and curated collections directly in Claude Code, Cursor, and Windsurf.",
   "type": "module",
@@ -9,10 +9,10 @@
   "homepage": "https://devs.you",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DDG0808/devs-you-mcp.git"
+    "url": "git+https://github.com/doudou0801/devs-you-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/DDG0808/devs-you-mcp/issues"
+    "url": "https://github.com/doudou0801/devs-you-mcp/issues"
   },
   "bin": {
     "devs-you-mcp": "./bin/devs-you-mcp.mjs"

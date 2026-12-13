@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>devs-you-mcp — Official MCP Server &amp; AI Coding Benchmarks for devs.you</title>
+  <meta name="description" content="Official Model Context Protocol (MCP) server, Go/Node.js/Python SDK, and real-world AI coding &amp; cloud billing benchmark directory for devs.you Developer Community." />
+  <link rel="canonical" href="https://doudou0801.github.io/devs-you-mcp/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "devs-you-mcp",
+    "version": "0.1.2",
+    "codeRepository": "https://github.com/doudou0801/devs-you-mcp",
+    "programmingLanguage": ["JavaScript", "Python", "Go"],
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://doudou0801.github.io/devs-you-mcp/",
+    "targetProduct": {
+      "@type": "WebSite",
+      "name": "devs.you 开发者与创造者社区",
+      "url": "https://devs.you"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg: #0b0f19; --card: #131a2a; --border: #23304d; --text: #e6edf7; --muted: #9bb0d1; --accent: #4f8cff; --code: #080c14; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 32px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(79,140,255,0.16); color: #8ab4ff; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    h1 { font-size: 32px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 21px; margin: 36px 0 14px; color: #ffffff; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    pre { background: var(--code); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; color: #dbe7ff; font-size: 13.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; font-size: 13.5px; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Official MCP Registry: you.devs/devs-you-mcp v0.1.2</span>
+      <h1>devs-you-mcp — AI 编程评测与开发者社区智能体网关</h1>
+      <p>
+        面向 <a href="https://devs.you/home">devs.you 开发者与创造者社区</a> 的官方零依赖 MCP（Model Context Protocol）服务端与多语言 SDK。
+        支持免安装远程 Streamable HTTP（<code>https://devs.you/mcp</code>）、Node.js（<code>npx</code>）、Python（<code>uvx</code>）与 Go（<code>go install</code>），让 Claude Code、Cursor、Windsurf 与 AI 智能体实时检索真实工程评测、大模型账单拆解与算力福利。
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://devs.you/home">进入 devs.you 开发者社区</a>
+        <a class="btn" href="https://devs.you/products">AI 工具与产品评测库 (72+)</a>
+        <a class="btn" href="https://devs.you/deals">开发者免费云与 API 福利专区</a>
+        <a class="btn" href="https://devs.you/rankings">24h 实时产品与话题热榜</a>
+        <a class="btn" href="https://github.com/doudou0801/devs-you-mcp">GitHub 开源仓库</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>一行配置接入（Claude Code / Cursor / Windsurf）</h2>
+      <p>推荐使用零安装远程 Streamable HTTP 端点（免 API Key、纯只读公开检索）：</p>
+      <pre><code>claude mcp add --transport http devs-you https://devs.you/mcp</code></pre>
+      <p>或使用本地多语言标准输入输出包（Node.js / Python / Go）：</p>
+      <pre><code># Node.js (npm)
+npx -y devs-you-mcp
+
+# Python (uvx / pip)
+uvx devs-you-mcp
+
+# Go (pkg.go.dev)
+go install github.com/doudou0801/devs-you-mcp/cmd/devs-you-mcp@latest</code></pre>
+    </section>
+
+    <section>
+      <h2>热门 AI 编程与基础设施产品实测专区</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://devs.you/products/cursor">Cursor 社区与账单实测</a></h3>
+          <p>$20 Pro 额度防超支、.cursorignore 防密钥外泄与跨文件重构横评。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/claude-code">Claude Code 实战专区</a></h3>
+          <p>终端 Agent 权限沙箱隔离、Pro/Max 订阅对比按量 API 真实月账单。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/dify">Dify 企业工作流与部署</a></h3>
+          <p>Docker 本地部署 2C4G 内存调优、RAG 重排选型与多租户插件避坑。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/openrouter">OpenRouter 分级路由省钱指南</a></h3>
+          <p>开源+旗舰分级模型路由省 80% API 费用、Prompt 缓存粘性与 :free 额度。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/deepseek">DeepSeek API 与本地显存表</a></h3>
+          <p>百万 Token 编程成本测算及 Ollama / vLLM 各参数量显卡显存对照表。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/cloudflare-workers">Cloudflare Workers 全栈边缘</a></h3>
+          <p>Next.js OpenNext 部署、免费层边界与防突发流量账单配置清单。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/obsidian">Obsidian 社区与免费同步</a></h3>
+          <p>万篇本地 Markdown 笔记秒开体验、R2/WebDAV 多端免费加密同步对比。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/fnos">飞牛 fnOS 与自建 NAS 专区</a></h3>
+          <p>对比 <a href="https://devs.you/products/synology-dsm">群晖 DSM</a>、Docker 容器编排与家用低功耗硬件选型。</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://devs.you/products/oracle-cloud">甲骨文云 &amp; 海外高性价比 VPS</a></h3>
+          <p>永久免费 4C24G ARM 保号、<a href="https://devs.you/products/hetzner">Hetzner</a> 免税注册与 <a href="https://devs.you/products/1panel">1Panel</a> 轻量运维。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>开放智能体与大模型索引协议矩阵（ASOI &amp; GEO）</h2>
+      <ul>
+        <li><a href="https://devs.you/collections/public">公开开发者策展收藏夹（Curated Tech Stacks）</a></li>
+        <li><a href="https://devs.you/boards">12 大技术与创造板块目录（AI 编程 / 开发调优 / 独立开发者 / 福利线报）</a></li>
+        <li><a href="https://devs.you/llms.txt">llms.txt 标准摘要索引</a> · <a href="https://devs.you/llms-full.txt">llms-full.txt 完整上下文</a></li>
+        <li><a href="https://devs.you/.well-known/mcp.json">/.well-known/mcp.json 远程 MCP 服务发现清单</a> · <a href="https://devs.you/openapi.public.json">OpenAPI 3.1 公开检索契约</a></li>
+        <li>兄弟站点：<a href="https://apis.you">apis.you — 全球大模型 API 实时价格与套餐对比中心</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      MIT License · Built by <a href="https://devs.you">devs.you Developer Community</a> ·
+      <a href="https://www.npmjs.com/package/devs-you-mcp">npm</a> ·
+      <a href="https://pkg.go.dev/github.com/doudou0801/devs-you-mcp">pkg.go.dev</a> ·
+      <a href="https://devs.you/feed.xml">RSS Feed</a>
+    </footer>
+  </main>
+</body>
+</html>
