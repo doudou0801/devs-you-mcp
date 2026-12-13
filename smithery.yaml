@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      baseUrl:
+        type: string
+        default: "https://devs.you"
+        description: "Base URL for devs.you public developer community API"
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/devs-you-mcp.mjs'],
+      env: {
+        DEVS_YOU_BASE_URL: (config && config.baseUrl) ? config.baseUrl : 'https://devs.you'
+      }
+    })

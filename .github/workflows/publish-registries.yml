@@ -1,27 +1,150 @@
-name: Publish Multi-Ecosystem Packages
+name: Publish Multi-Ecosystem Packages & Extensions
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
-    inputs:
-      publish_jsr:
-        description: "Publish @devs-you/mcp to JSR.io (OIDC)"
-        required: false
-        default: true
-        type: boolean
-      publish_pypi:
-        description: "Publish devs-you-mcp to PyPI (OIDC Trusted Publisher)"
-        required: false
-        default: true
-        type: boolean
-      publish_crates:
-        description: "Publish devs-you-mcp to Crates.io (requires CARGO_REGISTRY_TOKEN secret)"
-        required: false
-        default: false
-        type: boolean
 
 jobs:
+  ghcr_and_docker:
+    name: Build & Push OCI Container (GHCR + Optional Docker Hub)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push to GHCR
+        run: |
+          VER="0.1.4"
+          docker build -t ghcr.io/doudou0801/devs-you-mcp:${VER} -t ghcr.io/doudou0801/devs-you-mcp:latest .
+          docker push ghcr.io/doudou0801/devs-you-mcp:${VER}
+          docker push ghcr.io/doudou0801/devs-you-mcp:latest
+      - name: Optional push to Docker Hub if secret configured
+        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        env:
+          DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+          docker tag ghcr.io/doudou0801/devs-you-mcp:0.1.4 "${DH_USER}/devs-you-mcp:0.1.4"
+          docker tag ghcr.io/doudou0801/devs-you-mcp:latest "${DH_USER}/devs-you-mcp:latest"
+          docker push "${DH_USER}/devs-you-mcp:0.1.4"
+          docker push "${DH_USER}/devs-you-mcp:latest"
+
+  skills_and_extensions:
+    name: Activate skills.sh & Package VS Code / Browser / Ruby / Java Artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify CLI doctor & trigger skills.sh indexing
+        run: |
+          node bin/devs-you-mcp.mjs --version
+          npx -y skills add doudou0801/devs-you-mcp -y || true
+      - name: Package VS Code / Cursor VSIX
+        working-directory: vscode-extension
+        run: |
+          npx -y @vscode/vsce package --no-dependencies -o ../dist-artifacts/devs-you-mcp-advisor-0.1.4.vsix
+      - name: Optional publish to Open VSX & VS Code Marketplace
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx -y ovsx publish dist-artifacts/devs-you-mcp-advisor-0.1.4.vsix -p "$OVSX_PAT"
+          fi
+          if [ -n "$VSCE_PAT" ]; then
+            npx -y @vscode/vsce publish --packagePath dist-artifacts/devs-you-mcp-advisor-0.1.4.vsix -p "$VSCE_PAT"
+          fi
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Build RubyGem & optional publish to RubyGems (-> RubyDoc.info)
+        env:
+          GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+        run: |
+          mkdir -p dist-artifacts
+          cd ruby
+          gem build devs_you_mcp.gemspec -o ../dist-artifacts/devs_you_mcp-0.1.4.gem
+          if [ -n "$GEM_HOST_API_KEY" ]; then
+            gem push ../dist-artifacts/devs_you_mcp-0.1.4.gem
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - name: Build Java 17 SDK + Javadoc JAR
+        working-directory: java
+        run: |
+          mvn -B package
+          cp target/devs-you-mcp-0.1.4*.jar ../dist-artifacts/
+      - name: Package Browser Extensions (Chrome/Edge & Firefox AMO MV3)
+        run: |
+          python3 - << 'PY'
+          import json, zipfile
+          from pathlib import Path
+          ext = Path("browser-extension")
+          out = Path("dist-artifacts")
+          with zipfile.ZipFile(out / "devs-you-chrome-edge-mv3-0.1.4.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              for p in sorted(ext.rglob("*")):
+                  if p.is_file():
+                      zf.write(p, p.relative_to(ext).as_posix())
+          ff = json.loads((ext / "manifest.json").read_text())
+          ff["background"] = {"scripts": ["background.js"]}
+          ff["browser_specific_settings"] = {"gecko": {"id": "browser-extension@devs.you", "strict_min_version": "109.0"}}
+          with zipfile.ZipFile(out / "devs-you-firefox-amo-mv3-0.1.4.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              for p in sorted(ext.rglob("*")):
+                  if p.is_file():
+                      rel = p.relative_to(ext).as_posix()
+                      zf.writestr("manifest.json", json.dumps(ff, indent=2)) if rel == "manifest.json" else zf.write(p, rel)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devs-you-multi-ecosystem-0.1.4
+          path: dist-artifacts/*
+      - name: Create or update GitHub Release with all built packages
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-artifacts/*
+          generate_release_notes: true
+
+  conda_anaconda:
+    name: Build Conda Noarch Package (& Optional Anaconda.org Upload)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: "3.12"
+      - shell: bash -el {0}
+        env:
+          ANACONDA_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
+        run: |
+          conda install -y conda-build anaconda-client
+          mkdir -p conda-out
+          conda build conda --output-folder conda-out
+          if [ -n "$ANACONDA_TOKEN" ]; then
+            anaconda -t "$ANACONDA_TOKEN" upload --force conda-out/noarch/devs-you-mcp-*.tar.bz2 conda-out/noarch/devs-you-mcp-*.conda || anaconda -t "$ANACONDA_TOKEN" upload --force conda-out/noarch/*devs-you-mcp*
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devs-you-conda-noarch-0.1.4
+          path: conda-out/noarch/*
+
   jsr:
-    if: ${{ inputs.publish_jsr }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -34,7 +157,6 @@ jobs:
       - run: npx -y jsr publish --allow-dirty
 
   pypi:
-    if: ${{ inputs.publish_pypi }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -49,7 +171,6 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
 
   crates:
-    if: ${{ inputs.publish_crates }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

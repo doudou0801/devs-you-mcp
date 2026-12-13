@@ -1,0 +1,41 @@
+package:
+  name: devs-you-mcp
+  version: "0.1.4"
+
+source:
+  path: ..
+
+build:
+  noarch: python
+  number: 0
+  script: "{{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation"
+  entry_points:
+    - devs-you-mcp = devs_you_mcp.cli:main
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=61.0
+    - wheel
+  run:
+    - python >=3.10
+
+test:
+  imports:
+    - devs_you_mcp
+  commands:
+    - devs-you-mcp --version
+
+about:
+  home: https://devs.you
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: "Official Model Context Protocol (MCP) server & SDK for devs.you — search AI coding benchmarks, developer tool reviews, and startup cloud credits."
+  description: |
+    Official Python & Conda MCP package for https://devs.you (and sibling LLM pricing hub https://apis.you).
+    Query real-world AI coding agent benchmarks, open-source tool profiles (https://devs.you/products),
+    curated developer collections (https://devs.you/collections/public), and cloud startup credits (https://devs.you/deals).
+  doc_url: https://doudou0801.github.io/devs-you-mcp/
+  dev_url: https://github.com/doudou0801/devs-you-mcp

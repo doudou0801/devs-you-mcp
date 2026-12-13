@@ -32,6 +32,24 @@ Connect directly to `https://devs.you/mcp` with zero local installation or API k
 claude mcp add --transport http devs-you https://devs.you/mcp
 ```
 
+Or install the open **Agent Skills** (`SKILL.md` for Claude Code, Cursor, Codex, GitHub Copilot, Antigravity):
+
+```bash
+npx skills add doudou0801/devs-you-mcp
+```
+
+Diagnose local `.cursor/mcp.json`, `.vscode/mcp.json`, and remote connectivity anytime:
+
+```bash
+npx -y devs-you-mcp doctor
+```
+
+Or run via official OCI Container (**GitHub Container Registry** / Docker):
+
+```bash
+docker run -i --rm ghcr.io/doudou0801/devs-you-mcp:latest
+```
+
 Or in `.cursor/mcp.json` / `mcp.json`:
 
 ```json

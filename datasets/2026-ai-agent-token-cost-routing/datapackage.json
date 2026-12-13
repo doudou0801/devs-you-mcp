@@ -1,0 +1,30 @@
+{
+  "profile": "tabular-data-package",
+  "name": "ai-coding-agent-token-cost-routing-2026",
+  "title": "2026 AI Coding Agent Token Economics, Tiered Routing & Cloud Startup Credits Dataset",
+  "homepage": "https://devs.you",
+  "version": "1.0.0",
+  "created": "2026-12-13",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "devs.you Community & apis.you Research",
+      "role": "author",
+      "path": "https://devs.you"
+    }
+  ],
+  "resources": [
+    {
+      "name": "agent_token_cost_routing_2026",
+      "path": "agent_token_cost_routing_2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv"
+    }
+  ]
+}

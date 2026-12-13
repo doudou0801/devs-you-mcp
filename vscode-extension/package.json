@@ -1,0 +1,57 @@
+{
+  "name": "devs-you-mcp-advisor",
+  "displayName": "devs.you — AI Coding Benchmarks & Remote MCP Connector",
+  "description": "One-click configure devs.you Remote MCP in VS Code & Cursor, search solved AI coding troubleshooting Q&A, compare developer tools, and check LLM pricing.",
+  "version": "0.1.4",
+  "publisher": "devs-you",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://devs.you",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doudou0801/devs-you-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/doudou0801/devs-you-mcp/issues",
+    "email": "hello@devs.you"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-coding",
+    "claude-code",
+    "cursor",
+    "benchmarks",
+    "devs-you",
+    "llm-pricing"
+  ],
+  "activationEvents": [
+    "onCommand:devsYou.configureMcp",
+    "onCommand:devsYou.searchThreads",
+    "onCommand:devsYou.searchProducts"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devsYou.configureMcp",
+        "title": "devs.you: Add Remote MCP Server to Workspace (.vscode/mcp.json & .cursor/mcp.json)"
+      },
+      {
+        "command": "devsYou.searchThreads",
+        "title": "devs.you: Search AI Coding Benchmarks & Solved Q&A"
+      },
+      {
+        "command": "devsYou.searchProducts",
+        "title": "devs.you: Browse AI Developer Tools & Open-Source Alternatives"
+      }
+    ]
+  }
+}

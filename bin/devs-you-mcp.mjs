@@ -6,8 +6,12 @@
  * and Content-Length header framing for broad IDE/agent host compatibility.
  */
 
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
 const SERVER_NAME = 'devs-you-mcp';
-const SERVER_VERSION = '0.1.2';
+const SERVER_VERSION = '0.1.4';
 const BASE_URL = (process.env.DEVS_YOU_BASE_URL || 'https://devs.you').replace(/\/+$/, '');
 const USER_AGENT = `Mozilla/5.0 (compatible; devs-you-mcp/${SERVER_VERSION}; +https://devs.you)`;
 
@@ -18,11 +22,68 @@ if (process.argv.includes('--version') || process.argv.includes('-v')) {
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   process.stdout.write(
-    `${SERVER_NAME} v${SERVER_VERSION} — Model Context Protocol server for https://devs.you\n\n` +
+    `${SERVER_NAME} v${SERVER_VERSION} — Model Context Protocol server & CLI doctor for https://devs.you\n\n` +
       `Usage:\n` +
-      `  npx -y devs-you-mcp\n` +
-      `  claude mcp add devs-you -- npx -y devs-you-mcp\n`
+      `  npx -y devs-you-mcp                 Start MCP stdio server\n` +
+      `  npx -y devs-you-mcp doctor          Inspect local MCP configs & verify remote connectivity\n` +
+      `  claude mcp add --transport http devs-you https://devs.you/mcp\n`
   );
+  process.exit(0);
+}
+
+if (process.argv[2] === 'doctor') {
+  const candidates = [
+    path.resolve(process.cwd(), '.cursor/mcp.json'),
+    path.resolve(process.cwd(), '.vscode/mcp.json'),
+    path.join(os.homedir(), '.cursor/mcp.json'),
+    path.join(os.homedir(), 'Library/Application Support/Claude/claude_desktop_config.json'),
+    path.join(os.homedir(), '.config/Claude/claude_desktop_config.json'),
+  ];
+  process.stdout.write(`\n[devs-you-mcp doctor v${SERVER_VERSION}]\n`);
+  process.stdout.write(`------------------------------------------------------------\n`);
+  let foundConfigs = 0;
+  for (const cfgPath of candidates) {
+    if (!fs.existsSync(cfgPath)) continue;
+    foundConfigs++;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      const servers = parsed.mcpServers || parsed.servers || {};
+      const names = Object.keys(servers);
+      const hasDevsYou = names.some((n) => n.includes('devs-you') || JSON.stringify(servers[n] || {}).includes('devs.you'));
+      process.stdout.write(`  [OK] Valid JSON (${names.length} servers${hasDevsYou ? ', devs.you configured' : ''}): ${cfgPath}\n`);
+    } catch (err) {
+      process.stdout.write(`  [ERR] Invalid JSON in ${cfgPath}: ${err.message}\n`);
+    }
+  }
+  if (foundConfigs === 0) {
+    process.stdout.write(`  [INFO] No local .cursor/mcp.json or claude_desktop_config.json found in current directory/home.\n`);
+  }
+  try {
+    const start = Date.now();
+    const res = await fetch(`${BASE_URL}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': USER_AGENT },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'initialize',
+        params: {
+          protocolVersion: '2025-03-26',
+          capabilities: {},
+          clientInfo: { name: 'devs-you-mcp-doctor', version: SERVER_VERSION },
+        },
+      }),
+    });
+    const elapsed = Date.now() - start;
+    process.stdout.write(`  [${res.ok ? 'OK' : 'WARN'}] Remote Streamable HTTP (${BASE_URL}/mcp): HTTP ${res.status} (${elapsed}ms)\n`);
+  } catch (err) {
+    process.stdout.write(`  [ERR] Remote Streamable HTTP (${BASE_URL}/mcp) unreachable: ${err.message}\n`);
+  }
+  process.stdout.write(`------------------------------------------------------------\n`);
+  process.stdout.write(`  MCP Troubleshooting Board : ${BASE_URL}/boards/mcp\n`);
+  process.stdout.write(`  AI Tool Benchmarks & Reviews: ${BASE_URL}/products\n`);
+  process.stdout.write(`  Startup Cloud Credits     : ${BASE_URL}/deals\n`);
+  process.stdout.write(`  Live LLM Token Pricing    : https://apis.you\n\n`);
   process.exit(0);
 }
 
