@@ -125,19 +125,28 @@ jobs:
   conda_anaconda:
     name: Build Conda Noarch Package (& Optional Anaconda.org Upload)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
     steps:
       - uses: actions/checkout@v4
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         with:
-          auto-update-conda: true
-          python-version: "3.12"
-      - shell: bash -el {0}
+          environment-name: buildenv
+          create-args: >-
+            -c conda-forge
+            python=3.12
+            conda-build
+            anaconda-client
+            pip
+            setuptools
+            wheel
+      - name: Build Conda package and upload to Anaconda.org if token present
         env:
           ANACONDA_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
         run: |
-          conda install -y -c conda-forge --override-channels conda-build anaconda-client
           mkdir -p conda-out
-          conda build -c conda-forge --override-channels conda --output-folder conda-out
+          conda-build -c conda-forge --override-channels conda --output-folder conda-out
           if [ -n "$ANACONDA_TOKEN" ]; then
             anaconda -t "$ANACONDA_TOKEN" upload --force conda-out/noarch/*devs-you-mcp*
           fi
