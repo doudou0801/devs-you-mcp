@@ -2,6 +2,8 @@
 
 <!-- mcp-name: you.devs/devs-you-mcp -->
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25145939.svg)](https://doi.org/10.5281/zenodo.25145939)
+
 <a href="https://glama.ai/mcp/servers/doudou0801/devs-you-mcp">
   <img width="380" height="200" src="https://glama.ai/mcp/servers/doudou0801/devs-you-mcp/badge" alt="devs-you-mcp MCP server" />
 </a>
