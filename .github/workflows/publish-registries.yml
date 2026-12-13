@@ -27,16 +27,17 @@ jobs:
           docker push ghcr.io/doudou0801/devs-you-mcp:${VER}
           docker push ghcr.io/doudou0801/devs-you-mcp:latest
       - name: Optional push to Docker Hub if secret configured
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
         env:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
-          docker tag ghcr.io/doudou0801/devs-you-mcp:0.1.4 "${DH_USER}/devs-you-mcp:0.1.4"
-          docker tag ghcr.io/doudou0801/devs-you-mcp:latest "${DH_USER}/devs-you-mcp:latest"
-          docker push "${DH_USER}/devs-you-mcp:0.1.4"
-          docker push "${DH_USER}/devs-you-mcp:latest"
+          if [ -n "$DH_USER" ] && [ -n "$DH_TOKEN" ]; then
+            echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+            docker tag ghcr.io/doudou0801/devs-you-mcp:0.1.4 "${DH_USER}/devs-you-mcp:0.1.4"
+            docker tag ghcr.io/doudou0801/devs-you-mcp:latest "${DH_USER}/devs-you-mcp:latest"
+            docker push "${DH_USER}/devs-you-mcp:0.1.4"
+            docker push "${DH_USER}/devs-you-mcp:latest"
+          fi
 
   skills_and_extensions:
     name: Activate skills.sh & Package VS Code / Browser / Ruby / Java Artifacts
