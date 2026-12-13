@@ -1,0 +1,52 @@
+{
+  "title": "devs-you-mcp: Official Model Context Protocol (MCP) Server, Multi-Language SDK & 2026 AI Coding Benchmark Index for devs.you",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "devs.you Developer Community"
+    }
+  ],
+  "description": "<p><strong>devs-you-mcp</strong> is the official zero-dependency Model Context Protocol (MCP) server and multi-language SDK (Remote Streamable HTTP, Node.js, Python, Rust, Go, and TypeScript/JSR) for the <a href=\"https://devs.you/home\">devs.you Developer &amp; Creator Community</a>.</p><p>It connects AI coding assistants (Claude Code, Cursor, Windsurf, VS Code) and autonomous research agents directly to verified engineering benchmarks, 72+ developer tool evaluations (<a href=\"https://devs.you/products\">https://devs.you/products</a>), cloud &amp; LLM API cost postmortems (<a href=\"https://devs.you/deals\">https://devs.you/deals</a>), 24h technology rankings (<a href=\"https://devs.you/rankings\">https://devs.you/rankings</a>), and curated public collections (<a href=\"https://devs.you/collections/public\">https://devs.you/collections/public</a>).</p>",
+  "keywords": [
+    "Model Context Protocol",
+    "MCP",
+    "AI Coding Benchmarks",
+    "Developer Tools",
+    "LLM Pricing",
+    "Agentic Search",
+    "devs.you"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://devs.you",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://devs.you/products",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doudou0801.github.io/devs-you-mcp/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://devs-you-mcp.readthedocs.io/en/latest/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://pypi.org/project/devs-you-mcp/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.npmjs.com/package/devs-you-mcp",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}
