@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "devs.you & apis.you — AI Model Price & Dev Benchmarks",
+  "name": "devs.you — AI Model Price & Dev Benchmarks",
   "short_name": "devs.you",
   "version": "0.1.4",
   "description": "Highlight any AI model or developer tool to check live per-token API pricing on apis.you and real-world developer benchmarks on devs.you.",
