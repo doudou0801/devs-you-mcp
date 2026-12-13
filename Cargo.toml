@@ -1,0 +1,18 @@
+[package]
+name = "devs-you-mcp"
+version = "0.1.2"
+edition = "2021"
+rust-version = "1.75"
+authors = ["devs.you Community <hello@devs.you>"]
+description = "Official Model Context Protocol (MCP) SDK & documentation crate for devs.you — real-world AI coding benchmarks, developer tool reviews, and cloud billing tips."
+documentation = "https://docs.rs/devs-you-mcp"
+homepage = "https://devs.you"
+repository = "https://github.com/doudou0801/devs-you-mcp"
+readme = "README.md"
+license = "MIT"
+keywords = ["mcp", "ai-agents", "claude-code", "cursor", "benchmarks"]
+categories = ["api-bindings", "command-line-utilities", "development-tools"]
+
+[lib]
+name = "devs_you_mcp"
+path = "rust/lib.rs"
