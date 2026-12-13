@@ -135,11 +135,11 @@ jobs:
         env:
           ANACONDA_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}
         run: |
-          conda install -y conda-build anaconda-client
+          conda install -y -c conda-forge --override-channels conda-build anaconda-client
           mkdir -p conda-out
-          conda build conda --output-folder conda-out
+          conda build -c conda-forge --override-channels conda --output-folder conda-out
           if [ -n "$ANACONDA_TOKEN" ]; then
-            anaconda -t "$ANACONDA_TOKEN" upload --force conda-out/noarch/devs-you-mcp-*.tar.bz2 conda-out/noarch/devs-you-mcp-*.conda || anaconda -t "$ANACONDA_TOKEN" upload --force conda-out/noarch/*devs-you-mcp*
+            anaconda -t "$ANACONDA_TOKEN" upload --force conda-out/noarch/*devs-you-mcp*
           fi
       - uses: actions/upload-artifact@v4
         with:
